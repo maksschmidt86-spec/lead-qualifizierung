@@ -8,7 +8,7 @@ nichts** — der Standard ist der Trockenlauf.
 
 > **Status:** Bewertung, Anreicherung, Dublettenprüfung, CRM-Nutzlasten und
 > Vertriebs-Nachricht sind umgesetzt und mit **88 automatisierten Tests**
-> abgesichert. Die Demo läuft ohne Netzwerk und ohne API-Schlüssel.
+> abgesichert, CI grün. Die Demo läuft ohne Netzwerk und ohne API-Schlüssel.
 > **Nicht** gebaut und **nicht** getestet: echte CRM-Aufrufe, echte Leads, ein
 > externer Firmendaten-Dienst und der n8n-Workflow (n8n ist lokal nicht
 > installiert).
