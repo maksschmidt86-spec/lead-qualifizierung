@@ -1,0 +1,65 @@
+# Bewertung und Anreicherung von Leads.
+# Jede Punktzahl muss auf eine Regel zurückgehen. Fehlende Daten werden nicht
+# geschätzt: Was nicht im Lead oder im Firmenverzeichnis steht, bleibt leer.
+
+bewertung:
+  basis: 10
+  mindest_nachricht_laenge: 40
+
+  signale:
+    - grund: "Preisanfrage"
+      punkte: 15
+      muster: 'angebot\w*|preis\w*|kost\w*|kalkulation\w*|kostenvoranschlag\w*'
+    - grund: "Demo- oder Terminwunsch"
+      punkte: 10
+      muster: 'demo\w*|vorf(ü|ue)hrung\w*|termin\w*'
+    - grund: "Budget genannt"
+      punkte: 10
+      muster: 'budget\w*|investitionsrahmen'
+    - grund: "Entscheidungsbefugnis signalisiert"
+      punkte: 10
+      muster: 'gesch(ä|ae)ftsf(ü|ue)hr\w*|entscheider\w*|vorstand\w*|entscheiden wir'
+    - grund: "Dringlichkeit"
+      punkte: 10
+      muster: 'sofort|dringend|asap|diese woche|n(ä|ae)chste woche|innerhalb von \d+ (tagen|wochen)'
+    - grund: "Volumen genannt"
+      punkte: 5
+      muster: '\d+\s*(arbeitspl(ä|ae)tze|mitarbeiter\w*|standorte?|filialen?|st(ü|ue)ck)'
+
+  zusatz:
+    geschaeftliche_mail: 10
+    firmenname: 5
+    telefon: 5
+    ausfuehrliche_nachricht: 5
+
+  freemail_punkte: -5
+  freemail_domains:
+    - gmail.com
+    - googlemail.com
+    - gmx.de
+    - gmx.net
+    - web.de
+    - t-online.de
+    - yahoo.com
+    - yahoo.de
+    - outlook.com
+    - hotmail.de
+    - hotmail.com
+    - posteo.de
+
+  ausschluss:
+    - grund: "Bewerbung, kein Vertriebslead"
+      punkte: 0
+      muster: 'bewerbung\w*|lebenslauf|initiativbewerbung|praktikumsplatz'
+    - grund: "Newsletter oder Abmeldung, kein Lead"
+      punkte: 0
+      muster: 'newsletter\w*|abmelden|unsubscribe'
+
+  schwellen:
+    heiss: 70
+    warm: 40
+
+crm:
+  ziel: hubspot          # hubspot | pipedrive
+  pipedrive:
+    sichtbarkeit: 3      # 3 = gesamtes Unternehmen

@@ -1,0 +1,23 @@
+# Fiktives Firmenverzeichnis für die Anreicherung.
+# Nur diese Domains liefern Firmendaten. Unbekannte Domains bleiben leer —
+# es wird nichts geschätzt und nichts aus dem Internet nachgeladen.
+
+firmen:
+  - domain: nordlicht-logistik.de
+    name: Nordlicht Logistik GmbH
+    branche: Logistik
+    mitarbeiter: 240
+    ort: Hamburg
+    land: DE
+  - domain: muster-elektrotechnik.de
+    name: Muster Elektrotechnik GmbH
+    branche: Elektrotechnik
+    mitarbeiter: 35
+    ort: Norderstedt
+    land: DE
+  - domain: hanse-consulting.de
+    name: Hanse Consulting GmbH
+    branche: Unternehmensberatung
+    mitarbeiter: 80
+    ort: Kiel
+    land: DE

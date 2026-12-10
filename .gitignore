@@ -1,0 +1,18 @@
+# Umgebungsvariablen (niemals commiten!)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Echte Lead-Exporte gehören nicht ins Repo
+exporte/

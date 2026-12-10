@@ -1,0 +1,241 @@
+{
+  "name": "Lead-Qualifizierung und CRM-Anreicherung",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-qualifizierung",
+        "options": {}
+      },
+      "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "name": "Lead-Anfrage (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        320
+      ],
+      "webhookId": "9f8e7d6c-5b4a-4f3e-8d2c-1b0a9f8e7d6c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8020/lead",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: $json.body.name || \"\", email: $json.body.email || \"\", unternehmen: $json.body.unternehmen || \"\", telefon: $json.body.telefon || \"\", quelle: $json.body.quelle || \"\", nachricht: $json.body.nachricht || \"\", bestehende: $json.body.bestehende || [], ziel: $json.body.ziel || \"\" }) }}",
+        "options": {}
+      },
+      "id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+      "name": "Lead bewerten",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+                    "leftValue": "={{ $json.crm !== null && $json.dublette === null ? \"ja\" : \"nein\" }}",
+                    "rightValue": "ja",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ja"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a",
+                    "leftValue": "={{ $json.crm !== null && $json.dublette === null ? \"ja\" : \"nein\" }}",
+                    "rightValue": "nein",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Nein"
+            }
+          ],
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        }
+      },
+      "id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+      "name": "Anlegen oder prüfen?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        520,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.crm) }}",
+        "options": {}
+      },
+      "id": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c",
+      "name": "HubSpot: Kontakt anlegen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=Neuer Lead: {{ $('Lead bewerten').item.json.benachrichtigung.betreff }}\\n{{ $('Lead bewerten').item.json.benachrichtigung.text }}"
+      },
+      "id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+      "name": "Vertrieb informieren",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        220
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "8b9c0d1e-2f3a-4b4c-9d5e-6f7a8b9c0d1e",
+      "name": "Zur Prüfung (Dublette oder Ausschluss)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        780,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Kein CRM-Aufruf ohne Freigabe\n\n`Lead bewerten` ruft den lokalen Dienst auf Port 8020 auf und\nbaut nur die Nutzlast. Erst `HubSpot: Kontakt anlegen` schreibt\nwirklich — dafür wird ein HubSpot-Private-App-Token als\nHTTP-Header-Credential benötigt.\n\nDubletten und disqualifizierte Leads (z. B. Bewerbungen) laufen\nin den Prüfzweig und werden nicht angelegt.\n\nPipedrive statt HubSpot: `ziel` im Request setzen und den\nHubSpot-Knoten durch `/v1/persons` ersetzen (Feld-Hashes nötig).",
+        "height": 240,
+        "width": 420
+      },
+      "id": "9c0d1e2f-3a4b-4c5d-8e6f-7a8b9c0d1e2f",
+      "name": "Hinweis",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Lead-Anfrage (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Lead bewerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead bewerten": {
+      "main": [
+        [
+          {
+            "node": "Anlegen oder prüfen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anlegen oder prüfen?": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: Kontakt anlegen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Zur Prüfung (Dublette oder Ausschluss)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Zur Prüfung (Dublette oder Ausschluss)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: Kontakt anlegen": {
+      "main": [
+        [
+          {
+            "node": "Vertrieb informieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "versionId": "0d1e2f3a-4b5c-4d6e-8f7a-9b0c1d2e3f4a"
+}

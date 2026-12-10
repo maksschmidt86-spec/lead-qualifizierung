@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Konfiguration prüfen
+        run: python scripts/validate_config.py
+
+      - name: Tests
+        run: python -m pytest
+
+      - name: Keine echten Secrets im Repo
+        run: |
+          if grep -rqE '(sk-[A-Za-z0-9]{20,}|xoxb-[0-9]{10,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,})' \
+               --exclude-dir=.git --exclude-dir=.venv .; then
+            echo "❌ echte Secrets gefunden"; exit 1
+          else
+            echo "✓ keine echten Secrets gefunden"
+          fi

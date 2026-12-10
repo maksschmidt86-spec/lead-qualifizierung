@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Anna Weber",
+    "email": "anna.weber@nordlicht-logistik.de",
+    "unternehmen": "Nordlicht Logistik GmbH",
+    "telefon": "+49 40 1234567",
+    "quelle": "Website-Formular",
+    "nachricht": "Wir brauchen ein Angebot für 40 Arbeitsplätze. Unser Budget liegt bei 25.000 Euro, die Geschäftsführung entscheidet nächste Woche. Bitte um eine Demo diese Woche."
+  },
+  {
+    "name": "Jonas Berg",
+    "email": "jonas.berg@muster-elektrotechnik.de",
+    "unternehmen": "Muster Elektrotechnik GmbH",
+    "telefon": "",
+    "quelle": "Kontaktformular",
+    "nachricht": "Wir überlegen, ob wir unsere Rechnungsverarbeitung automatisieren. Was kostet eine Beratung?"
+  },
+  {
+    "name": "Sofia Brandt",
+    "email": "sofia.brandt@gmail.com",
+    "unternehmen": "",
+    "telefon": "",
+    "quelle": "Website-Formular",
+    "nachricht": "Bitte um Rückruf."
+  },
+  {
+    "name": "Mert Yilmaz",
+    "email": "mert.yilmaz@gmail.com",
+    "unternehmen": "",
+    "telefon": "",
+    "quelle": "Website-Formular",
+    "nachricht": "Bewerbung als Werkstudent, Lebenslauf im Anhang."
+  },
+  {
+    "name": "Klara Hoffmann",
+    "email": "k.hoffmann@unbekannte-firma.de",
+    "unternehmen": "",
+    "telefon": "+49 30 987654",
+    "quelle": "Messe",
+    "nachricht": "Wir suchen eine Lösung für 5 Standorte und brauchen ein Angebot."
+  },
+  {
+    "name": "A. Weber",
+    "email": "anna.weber@nordlicht-logistik.de",
+    "unternehmen": "Nordlicht Logistik",
+    "telefon": "",
+    "quelle": "Telefon-Notiz",
+    "nachricht": "Angebot für die Arbeitsplätze, bitte Rückruf."
+  }
+]
